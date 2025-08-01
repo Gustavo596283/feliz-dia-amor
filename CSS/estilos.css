@@ -1,0 +1,425 @@
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Fondo de corazones flotantes */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.heart-float {
+    position: absolute;
+    color: rgba(255, 182, 193, 0.3);
+    font-size: 20px;
+    animation: float 6s infinite linear;
+}
+
+/* Animaciones */
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { 
+        transform: scale(1); 
+    }
+    50% { 
+        transform: scale(1.1); 
+    }
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Contenedor principal */
+.container {
+    position: relative;
+    z-index: 10;
+    max-width: 400px;
+    width: 90%;
+    background: rgba(45, 45, 65, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    color: white;
+}
+
+/* Corazón principal / Contenedor de foto */
+.main-heart {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, #ff6b9d, #ff8a9b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 35px;
+    color: white;
+    animation: heartbeat 1.5s infinite;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Foto en la pantalla de bienvenida - MISMO TAMAÑO QUE EL CORAZÓN */
+.welcome-photo {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: none;
+    transition: all 0.3s ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Efecto hover para la foto de bienvenida */
+.main-heart:hover .welcome-photo {
+    transform: scale(1.05);
+}
+
+/* Títulos y texto */
+.title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ff6b9d, #ffd93d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #b8b8d1;
+    margin-bottom: 30px;
+}
+
+/* Formularios */
+.name-input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.name-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Botones */
+.access-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #ff6b9d, #ff8a9b);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+}
+
+.access-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(255, 107, 157, 0.4);
+}
+
+.surprise-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #ffd93d, #ff6b9d);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px 0;
+    transition: all 0.3s ease;
+}
+
+.surprise-btn:hover {
+    transform: scale(1.05);
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* Navegación */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Secciones de contenido */
+.content-section {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+
+.section-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #ff8a9b;
+}
+
+.section-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.message-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e8e8f0;
+}
+
+/* Marco de fotos - PARA LAS FOTOS DE LA SECCIÓN 2 */
+.photo-frame {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Imagen dentro del marco */
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    transition: transform 0.3s ease;
+}
+
+.photo-frame:hover img {
+    transform: scale(1.05);
+}
+
+/* Si no hay imagen, mostrar el placeholder con emojis */
+.photo-frame .photo-placeholder {
+    font-size: 60px;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor de múltiples fotos (galería) */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.photo-gallery .photo-frame {
+    height: 120px;
+}
+
+.photo-gallery .photo-frame.main-photo {
+    grid-column: 1 / -1;
+    height: 160px;
+}
+
+/* Estilos para una sola foto destacada */
+.single-photo .photo-frame {
+    height: 250px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Overlay con efectos románticos */
+.photo-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        rgba(255, 107, 157, 0.1) 0%,
+        rgba(255, 138, 155, 0.05) 50%,
+        rgba(255, 217, 61, 0.1) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.photo-frame:hover::before {
+    opacity: 1;
+}
+
+/* Grid de cualidades */
+.qualities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.quality-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Mensaje final */
+.final-message {
+    background: linear-gradient(45deg, #ff6b9d, #ffd93d);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+}
+
+/* Responsividad */
+@media (max-width: 480px) {
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .title {
+        font-size: 24px;
+    }
+    
+    .main-heart {
+        width: 70px;
+        height: 70px;
+        font-size: 30px;
+    }
+    
+    /* Ajustar foto de bienvenida en móvil */
+    .welcome-photo {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .qualities-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .navigation {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    /* Ajustes para fotos en móvil */
+    .photo-frame {
+        height: 180px;
+    }
+    
+    .single-photo .photo-frame {
+        height: 200px;
+    }
+    
+    .photo-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .photo-gallery .photo-frame {
+        height: 150px;
+    }
+    
+    .photo-gallery .photo-frame.main-photo {
+        height: 180px;
+    }
+}

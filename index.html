@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Futura Esposa</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBackground"></div>
+    
+    <div class="container">
+        <!-- Pantalla inicial -->
+        <div id="welcome-screen">
+            <!-- OPCIÓN 1: Con tu foto personalizada (mantiene el mismo tamaño 80x80px) -->
+            <div class="main-heart">
+                <img src="IMG/logo lis.jpeg" alt="Mi foto" class="welcome-photo">
+            </div>
+            
+            <!-- OPCIÓN 2: Si prefieres mantener el corazón emoji, comenta las líneas de arriba y descomenta esta -->
+            <!-- <div class="main-heart">💖</div> -->
+            
+            <h1 class="title">Para La Novia Más Hermosa💕#12💕</h1>
+            <p class="subtitle">Mi Futura Esposa, Ingresa Tu Nombre</p>
+            <input type="text" class="name-input" id="brideNameInput" placeholder="💕 Escribe tu nombre, mi princesa">
+            <button class="access-btn" onclick="showContent()">Acceder</button>
+            <p style="margin-top: 15px; font-size: 14px; color: #b8b8d1;">💕FEIZ DIA MI AMOR #12💕 </p>
+        </div>
+
+        <!-- Contenido principal -->
+        <div id="main-content" class="content-section">
+            <div class="navigation">
+                <button class="nav-btn" id="prevBtn" onclick="previousSection()">← Anterior</button>
+                <span id="sectionCounter">1 / 5</span>
+                <button class="nav-btn" id="nextBtn" onclick="nextSection()">Siguiente →</button>
+            </div>
+
+            <!-- Sección 1: Mensaje personal -->
+            <div class="section" id="section1">
+                <div class="section-card">
+                    <div class="section-icon">💕</div>
+                    <h2 class="section-title">Para Mi Amor</h2>
+                    <p class="message-text">
+                        Desde que decidimos dar este paso tan importante, cada día que pasa me enamoro más de ti. 
+                        Tu sonrisa ilumina mis días más oscuros y tu amor llena mi corazón de una felicidad que 
+                        nunca antes había conocido. Pronto serás mi esposa, y no puedo esperar a pasar el resto 
+                        de mi vida a tu lado.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sección 2: Nuestros momentos -->
+            <div class="section" id="section2" style="display: none;">
+                <div class="section-card">
+                    <div class="section-icon">📸</div>
+                    <h2 class="section-title">Nuestros Momentos</h2>
+                    
+                    <!-- OPCIÓN 1: Una sola foto destacada -->
+                    <div class="single-photo">
+                        <div class="photo-frame">
+                            <!-- Reemplaza con la ruta de tu imagen -->
+                            <img src="IMG/img 03.jpeg" alt="Nuestra foto especial">
+                            <!-- Si no tienes imagen, descomenta la línea de abajo y comenta la de arriba -->
+                            <!-- <div class="photo-placeholder">👰‍♀️💒🤵‍♂️</div> -->
+                        </div>
+                    </div>
+                    
+                    <!-- OPCIÓN 2: Galería de fotos (comenta las líneas de arriba si usas esta opción) -->
+                    <!--
+                    <div class="photo-gallery">
+                        <div class="photo-frame main-photo">
+                            <img src="images/foto-principal.jpg" alt="Nuestro momento especial">
+                        </div>
+                        <div class="photo-frame">
+                            <img src="images/foto2.jpg" alt="Momento romántico">
+                        </div>
+                        <div class="photo-frame">
+                            <img src="images/foto3.jpg" alt="Nuestro amor">
+                        </div>
+                    </div>
+                    -->
+                    
+                    <p class="message-text">
+                        Cada momento que hemos compartido ha sido mágico. Desde nuestra primera cita hasta 
+                        el día que dijiste "sí" cuando te propuse matrimonio. Estos recuerdos son tesoros 
+                        que guardo en mi corazón y que reviviré contigo por toda la eternidad.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sección 3: Lo que amo de ti -->
+            <div class="section" id="section3" style="display: none;">
+                <div class="section-card">
+                    <div class="section-icon">🌟</div>
+                    <h2 class="section-title">Lo Que Amo de Ti</h2>
+                    <div class="qualities-grid">
+                        <div class="quality-item">
+                            <div style="font-size: 30px; margin-bottom: 10px;">😊</div>
+                            <div><strong>Tu Sonrisa</strong><br>Que ilumina todos mis días</div>
+                        </div>
+                        <div class="quality-item">
+                            <div style="font-size: 30px; margin-bottom: 10px;">💖</div>
+                            <div><strong>Tu Corazón</strong><br>Tan bondadoso y puro</div>
+                        </div>
+                        <div class="quality-item">
+                            <div style="font-size: 30px; margin-bottom: 10px;">✨</div>
+                            <div><strong>Tu Esencia</strong><br>Que hace todo especial</div>
+                        </div>
+                        <div class="quality-item">
+                            <div style="font-size: 30px; margin-bottom: 10px;">🎭</div>
+                            <div><strong>Tu Humor</strong><br>Que alegra mi existencia</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 4: Nuestros planes -->
+            <div class="section" id="section4" style="display: none;">
+                <div class="section-card">
+                    <div class="section-icon">🏡</div>
+                    <h2 class="section-title">Nuestro Futuro</h2>
+                    <p class="message-text">
+                        Sueño con construir una vida hermosa contigo. Una casa llena de amor, risas y recuerdos 
+                        inolvidables. Quiero viajar contigo por el mundo, crear una familia, envejecer a tu lado 
+                        y seguir enamorándome de ti cada día. Tú eres mi presente, mi futuro y mi para siempre.
+                    </p>
+                    <button class="surprise-btn" onclick="showSurprise()">🎁 Sorpresa Especial</button>
+                </div>
+            </div>
+
+            <!-- Sección 5: Mensaje final -->
+            <div class="section" id="section5" style="display: none;">
+                <div class="final-message">
+                    <div style="font-size: 40px; margin-bottom: 20px;">💒💖👰‍♀️</div>
+                    <div>¡Te Amo, Mi Futura Esposa!</div>
+                    <div style="font-size: 16px; margin-top: 15px;">
+                        Eres la mujer más increíble que he conocido. Gracias por estar en mi vida, 
+                        por amarme y por hacer que cada día sea especial. Prometo amarte, cuidarte 
+                        y hacerte sonreír por el resto de nuestras vidas.
+                    </div>
+                    <div style="margin-top: 20px; font-size: 18px;">
+                        Pronto seremos marido y mujer ✨
+                    </div>
+                    <button class="close-btn" onclick="resetApp()">💕 Volver al inicio</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
